@@ -1,0 +1,30 @@
+<h1>Админ-панель</h1>
+
+<a href="/admin/add">Добавить товар</a>
+<table border="1" cellpadding="5" cellspacing="0">
+    <tr>
+        <th>ID</th>
+        <th>Название</th>
+        <th>Тип</th>
+        <th>Цена</th>
+        <th>В наличии</th>
+        <th>Описание</th>
+        <th>Действия</th>
+    </tr>
+    {% for product in products %}
+    <tr>
+        <td>{{ product[0] }}</td>
+        <td>{{ product[1] }}</td>
+        <td>{{ product[2] }}</td>
+        <td>{{ product[3] }}</td>
+        <td>{{ product[4] }}</td>
+        <td>{{ product[5] }}</td>
+        <td>
+            <a href="/admin/edit/{{ product[0] }}">Редактировать</a> |
+            <a href="/admin/delete/{{ product[0] }}">Удалить</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+<a href="/">На главную</a>
+

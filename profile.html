@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Личный кабинет</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        /* Обёртка для таблицы с горизонтальным скроллом */
+        .table-wrapper {
+            overflow-x: auto;
+            margin-top: 10px;
+        }
+
+        /* Стили для кнопки смены пароля */
+        .btn-change-password {
+            margin: 10px 0 20px 0;
+            padding: 8px 12px;
+            background-color: #0077cc;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-change-password:hover {
+            background-color: #005fa3;
+        }
+
+        .order-card {
+            background-color: #f9f9f9;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .order-items-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .order-items-table th, .order-items-table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        .order-items-table th {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-container">
+        <h2>Личный кабинет</h2>
+        <nav>
+            <a href="/">Каталог</a>
+            <a href="/cart">Корзина</a>
+            <a href="/logout">Выйти</a>
+        </nav>
+    </div>
+</header>
+
+<div class="container">
+    <h3>Привет, {{ username }}!</h3>
+    
+    <!-- Кнопка смены пароля -->
+    <a href="/change_password" class="btn-change-password">Сменить пароль</a>
+
+    <h2>История заказов</h2>
+
+    {% if orders %}
+        {% for order in orders %}
+            <div class="order-card">
+                <h4>Заказ №{{ order[0] }} — {{ order[3]|length }} товаров</h4>
+                <p>Дата: {{ order[2] }}</p>
+                <p>Сумма: {{ order[1] }} ₽</p>
+
+                <div class="table-wrapper">
+                    <table class="order-items-table">
+                        <thead>
+                            <tr>
+                                <th>Название</th>
+                                <th>Цена</th>
+                                <th>Количество</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in order[3] %}
+                            <tr>
+                                <td>{{ item[0] }}</td>
+                                <td>{{ item[1] }} ₽</td>
+                                <td>{{ item[2] }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>У вас пока нет заказов.</p>
+    {% endif %}
+</div>
+
+</body>
+</html>

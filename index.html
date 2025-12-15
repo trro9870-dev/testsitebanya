@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Каталог бань</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<!-- ===== ШАПКА ===== -->
+<header>
+    <div class="header-container">
+        <h2>Продажа бань</h2>
+        <nav>
+            <a href="/">Каталог</a>
+            <a href="/cart">Корзина</a>
+            {% if session.username %}
+                <a href="/profile">Личный кабинет</a>
+                <a href="/logout">Выйти</a>
+            {% else %}
+                <a href="/login">Вход</a>
+                <a href="/register">Регистрация</a>
+            {% endif %}
+        </nav>
+    </div>
+</header>
+
+<!-- ===== КОНТЕНТ ===== -->
+<div class="container">
+
+    <h1>Каталог бань</h1>
+
+    <!-- ===== ФИЛЬТРЫ ===== -->
+    <form method="GET" action="/">
+        <label>Тип бани</label>
+        <select name="type">
+            <option value="">Все</option>
+            <option value="бочка">Бочка</option>
+            <option value="квадрат">Квадрат</option>
+            <option value="с террасой">С террасой</option>
+            <option value="отечественные">Отечественные</option>
+            <option value="зарубежные">Зарубежные</option>
+        </select>
+
+        <label>Цена от</label>
+        <input type="number" name="price_min" placeholder="0">
+
+        <label>Цена до</label>
+        <input type="number" name="price_max" placeholder="1200000">
+
+        <label>Сортировать по</label>
+        <select name="sort_by">
+            <option value="">Без сортировки</option>
+            <option value="price">Цене</option>
+            <option value="name">Названию</option>
+        </select>
+
+        <select name="sort_order">
+            <option value="asc">По возрастанию</option>
+            <option value="desc">По убыванию</option>
+        </select>
+
+        <label>Поиск</label>
+        <input type="text" name="search" placeholder="Название">
+
+        <button type="submit">Применить</button>
+    </form>
+
+    <!-- ===== ТОВАРЫ ===== -->
+    <div class="products">
+        {% for product in products %}
+        <div class="product">
+            <h3>{{ product[1] }}</h3>
+
+            <p>{{ product[5] }}</p>
+            <p>Тип: {{ product[2] }}</p>
+
+            <p class="price">{{ product[3] }} ₽</p>
+            <p>В наличии: {{ product[4] }}</p>
+
+            {% if product[4] > 0 %}
+                <a href="/add_to_cart/{{ product[0] }}">
+                    <button>Добавить в корзину</button>
+                </a>
+            {% else %}
+                <p><b>Нет в наличии</b></p>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+
+</div>
+
+</body>
+</html>

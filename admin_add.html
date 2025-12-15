@@ -1,0 +1,22 @@
+<h1>Добавить товар</h1>
+
+<form method="POST">
+    <label>Название:</label><br>
+    <input type="text" name="name" required><br>
+
+    <label>Тип:</label><br>
+    <input type="text" name="type" required><br>
+
+    <label>Цена:</label><br>
+    <input type="number" name="price" step="0.01" required><br>
+
+    <label>В наличии:</label><br>
+    <input type="number" name="stock" required><br>
+
+    <label>Описание:</label><br>
+    <textarea name="description"></textarea><br>
+
+    <button type="submit">Добавить</button>
+</form>
+
+<a href="/admin">Назад</a>

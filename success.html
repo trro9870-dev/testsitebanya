@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Заказ оформлен</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header>
+    <div class="header-container">
+        <h2>Продажа бань</h2>
+        <nav>
+            <a href="/">Каталог</a>
+            <a href="/cart">Корзина</a>
+            {% if session.username %}
+                <a href="/profile">Личный кабинет</a>
+                <a href="/logout">Выйти</a>
+            {% else %}
+                <a href="/login">Вход</a>
+                <a href="/register">Регистрация</a>
+            {% endif %}
+        </nav>
+    </div>
+</header>
+
+<div class="container" style="text-align: center; margin-top: 50px;">
+    <div class="order-success-card" style="background: #e6ffed; padding: 30px; border-radius: 10px; display: inline-block;">
+        <h1 style="color: #2e7d32;">Спасибо за заказ, {{ name }}!</h1>
+        <p style="font-size: 18px; color: #555;">Менеджер свяжется с вами в ближайшее время.</p>
+        <a href="/" class="btn-green" style="margin-top: 15px; display: inline-block;">На главную</a>
+    </div>
+</div>
+
+</body>
+</html>

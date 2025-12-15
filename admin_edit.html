@@ -1,0 +1,22 @@
+<h1>Редактировать товар</h1>
+
+<form method="POST">
+    <label>Название:</label><br>
+    <input type="text" name="name" value="{{ product[1] }}" required><br>
+
+    <label>Тип:</label><br>
+    <input type="text" name="type" value="{{ product[2] }}" required><br>
+
+    <label>Цена:</label><br>
+    <input type="number" name="price" step="0.01" value="{{ product[3] }}" required><br>
+
+    <label>В наличии:</label><br>
+    <input type="number" name="stock" value="{{ product[4] }}" required><br>
+
+    <label>Описание:</label><br>
+    <textarea name="description">{{ product[5] }}</textarea><br>
+
+    <button type="submit">Сохранить</button>
+</form>
+
+<a href="/admin">Назад</a>

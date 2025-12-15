@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Оформление заказа</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header>
+    <div class="header-container">
+        <h2>Оформление заказа</h2>
+        <nav>
+            <a href="/">Каталог</a>
+            <a href="/cart">Корзина</a>
+            <a href="/profile">Личный кабинет</a>
+            <a href="/logout">Выйти</a>
+        </nav>
+    </div>
+</header>
+
+<div class="container">
+
+    {% if items %}
+        <h3>Ваш заказ</h3>
+        <div class="cart-items">
+            {% for item in items %}
+                <div class="cart-item">
+                    <h4>{{ item[1] }}</h4>
+                    <p>Цена: {{ item[2] }} ₽</p>
+                    <p>Количество: {{ item[3] }}</p>
+                </div>
+            {% endfor %}
+        </div>
+
+        <h3>Введите данные для оформления</h3>
+        <form method="post" class="checkout-form">
+            <label>Имя:</label>
+            <input name="name" required>
+
+            <label>Телефон:</label>
+            <input name="phone" required>
+
+            <label>Email:</label>
+            <input name="email" type="email" required>
+
+            <label>Адрес:</label>
+            <input name="address" required>
+
+            <h4>Данные карты</h4>
+
+            <label>Номер карты:</label>
+            <input name="card_number" required>
+
+            <label>Имя владельца карты:</label>
+            <input name="card_name" required>
+
+            <label>CVV:</label>
+            <input name="cvv" required>
+
+            <label>Срок действия (ММ/ГГ):</label>
+            <input name="expiry" required>
+
+            <button type="submit" class="btn-green">Оформить заказ</button>
+        </form>
+    {% else %}
+        <p>Корзина пуста</p>
+    {% endif %}
+
+    <a href="/cart"><button class="btn-red">Назад в корзину</button></a>
+</div>
+
+</body>
+</html>
